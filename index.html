@@ -15,46 +15,76 @@
             width: 100%;
             height: 100vh;
             overflow: hidden;
-            font-family: 'Georgia', 'Garamond', serif;
-            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 25%, #e17055 50%, #d63031 75%, #6c5ce7 100%);
+            font-family: 'Segoe UI', 'Helvetica Neue', 'Georgia', serif;
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
-            animation: backgroundShift 8s ease-in-out infinite;
+            background: linear-gradient(180deg, #87ceeb 0%, #ffd89b 40%, #ff9a56 70%, #ff6b6b 100%);
         }
 
-        @keyframes backgroundShift {
-            0%, 100% {
-                background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 25%, #e17055 50%, #d63031 75%, #6c5ce7 100%);
-            }
-            50% {
-                background: linear-gradient(135deg, #fab1a0 0%, #ff7675 25%, #e17055 50%, #d63031 75%, #74b9ff 100%);
-            }
-        }
-
-        /* Cielo de atardecer */
+        /* Cielo de atardecer con degradado suave */
         .sky {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 50%;
-            background: linear-gradient(180deg, #87ceeb 0%, #ffd89b 30%, #ff9a56 60%, #ff6b6b 100%);
+            height: 55%;
+            background: linear-gradient(180deg, 
+                #6ba3d4 0%,
+                #87ceeb 15%,
+                #ffb88c 35%,
+                #ffa366 55%,
+                #ff8c42 75%,
+                #ff6b6b 100%);
             z-index: 1;
-            animation: skyShift 6s ease-in-out infinite;
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.1);
         }
 
-        @keyframes skyShift {
+        /* Nubes suaves */
+        .cloud {
+            position: absolute;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 100px;
+            z-index: 2;
+            filter: blur(8px);
+            animation: cloudDrift 20s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(1) {
+            width: 150px;
+            height: 60px;
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .cloud:nth-child(2) {
+            width: 200px;
+            height: 70px;
+            top: 25%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        .cloud:nth-child(3) {
+            width: 120px;
+            height: 50px;
+            top: 35%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+
+        @keyframes cloudDrift {
             0%, 100% {
-                background: linear-gradient(180deg, #87ceeb 0%, #ffd89b 30%, #ff9a56 60%, #ff6b6b 100%);
+                transform: translateX(0px);
             }
             50% {
-                background: linear-gradient(180deg, #74b9ff 0%, #ffb366 30%, #ff8c42 60%, #ff5252 100%);
+                transform: translateX(30px);
             }
         }
 
-        /* Montañas de fondo */
+        /* Montañas con degradado profesional */
         .mountains {
             position: absolute;
             bottom: 50%;
@@ -70,94 +100,129 @@
             bottom: 0;
             width: 0;
             height: 0;
-            border-left: 150px solid transparent;
-            border-right: 150px solid transparent;
-            border-bottom: 300px solid rgba(139, 69, 19, 0.4);
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
-            animation: mountainSway 4s ease-in-out infinite;
+            border-style: solid;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+            animation: mountainSway 5s ease-in-out infinite;
         }
 
         .mountain:nth-child(1) {
-            left: 5%;
-            border-bottom-color: rgba(139, 69, 19, 0.3);
+            left: -50px;
+            border-left: 200px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 350px solid #8b5a2b;
+            opacity: 0.6;
             animation-delay: 0s;
         }
 
         .mountain:nth-child(2) {
-            left: 25%;
-            border-left-width: 120px;
-            border-right-width: 120px;
-            border-bottom-width: 240px;
-            border-bottom-color: rgba(139, 69, 19, 0.5);
-            animation-delay: 0.5s;
-        }
-
-        .mountain:nth-child(3) {
-            left: 50%;
-            border-bottom-color: rgba(139, 69, 19, 0.35);
-            animation-delay: 1s;
-        }
-
-        .mountain:nth-child(4) {
-            left: 70%;
-            border-left-width: 180px;
-            border-right-width: 180px;
-            border-bottom-width: 360px;
-            border-bottom-color: rgba(139, 69, 19, 0.45);
+            left: 150px;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-bottom: 320px solid #a0522d;
             animation-delay: 0.3s;
         }
 
+        .mountain:nth-child(3) {
+            left: 45%;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 300px solid #8b4513;
+            opacity: 0.7;
+            animation-delay: 0.6s;
+        }
+
+        .mountain:nth-child(4) {
+            right: 100px;
+            border-left: 200px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 380px solid #9a6839;
+            animation-delay: 0.2s;
+        }
+
         .mountain:nth-child(5) {
-            right: 5%;
-            border-bottom-color: rgba(139, 69, 19, 0.3);
-            animation-delay: 0.7s;
+            right: -100px;
+            border-left: 100px solid transparent;
+            border-right: 250px solid transparent;
+            border-bottom: 350px solid #7a4419;
+            opacity: 0.5;
+            animation-delay: 0.5s;
         }
 
         @keyframes mountainSway {
             0%, 100% {
                 transform: translateY(0px);
-                filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
             }
             50% {
-                transform: translateY(-5px);
-                filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+                transform: translateY(-8px);
             }
         }
 
-        /* Árboles de fondo */
-        .tree {
+        /* Árboles con diseño mejorado */
+        .tree-group {
             position: absolute;
-            bottom: 40%;
             z-index: 3;
-            animation: treeSway 3s ease-in-out infinite;
+            animation: treeSway 3.5s ease-in-out infinite;
         }
 
-        .tree-trunk {
-            width: 15px;
-            height: 60px;
-            background: linear-gradient(90deg, #6b4423 0%, #8b5a2b 50%, #6b4423 100%);
-            margin: 0 auto;
-            border-radius: 3px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-        }
-
-        .tree-foliage {
-            width: 80px;
-            height: 80px;
-            background: radial-gradient(circle, #2d5016 0%, #1a3a0a 100%);
-            border-radius: 50%;
-            margin: -20px auto 0;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-        }
-
-        .tree:nth-child(1) {
-            left: 10%;
+        .tree-group:nth-child(1) {
+            left: 8%;
+            bottom: 48%;
             animation-delay: 0s;
         }
 
-        .tree:nth-child(2) {
-            left: 80%;
-            animation-delay: 0.2s;
+        .tree-group:nth-child(2) {
+            right: 12%;
+            bottom: 46%;
+            animation-delay: 0.3s;
+        }
+
+        .tree-trunk {
+            width: 18px;
+            height: 100px;
+            background: linear-gradient(90deg, #5a3a2a 0%, #8b5a2b 40%, #6b4423 70%, #5a3a2a 100%);
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 
+                inset -2px 0 4px rgba(0, 0, 0, 0.5),
+                0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .tree-foliage {
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle at 35% 35%, #4a7c2b 0%, #2d5016 50%, #1a3a0a 100%);
+            border-radius: 50%;
+            margin: -40px auto 0;
+            box-shadow: 
+                0 0 0 15px rgba(61, 102, 35, 0.4),
+                inset -4px -4px 12px rgba(0, 0, 0, 0.3),
+                0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .tree-foliage::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 40% 40%, #5a8c3b 0%, #2d5016 60%, #1a3a0a 100%);
+            border-radius: 50%;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: inset -2px -2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .tree-foliage::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 40%, #4a7c2b 0%, #2d5016 50%, #1a3a0a 100%);
+            border-radius: 50%;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
         }
 
         @keyframes treeSway {
@@ -165,11 +230,11 @@
                 transform: translateY(0px) rotate(0deg);
             }
             50% {
-                transform: translateY(-3px) rotate(0.5deg);
+                transform: translateY(-4px) rotate(0.3deg);
             }
         }
 
-        /* Campo de girasoles */
+        /* Campo de girasoles mejorados */
         .sunflower-field {
             position: absolute;
             bottom: 0;
@@ -178,136 +243,200 @@
             height: 50%;
             z-index: 4;
             overflow: hidden;
+            background: linear-gradient(180deg, 
+                rgba(144, 238, 144, 0.1) 0%,
+                rgba(100, 180, 100, 0.15) 50%,
+                rgba(76, 150, 76, 0.2) 100%);
         }
 
         .sunflower {
             position: absolute;
             cursor: pointer;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
         }
 
         .sunflower-stem {
             position: absolute;
             bottom: 0;
             left: 50%;
-            width: 4px;
-            height: 120px;
-            background: linear-gradient(90deg, #27ae60 0%, #229954 50%, #27ae60 100%);
-            transform: translateX(-2px);
-            border-radius: 2px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            width: 6px;
+            height: 140px;
+            background: linear-gradient(90deg, #2d7c2d 0%, #3a9d3a 30%, #2d7c2d 60%, #1e5c1e 100%);
+            transform: translateX(-3px);
+            border-radius: 3px;
+            box-shadow: 
+                inset -1px 0 2px rgba(0, 0, 0, 0.3),
+                0 3px 8px rgba(0, 0, 0, 0.2);
         }
 
         .sunflower-leaf {
             position: absolute;
-            width: 20px;
-            height: 40px;
-            background: linear-gradient(45deg, #27ae60, #229954);
-            border-radius: 50% 50% 50% 0;
-            bottom: 50px;
+            width: 28px;
+            height: 50px;
+            background: linear-gradient(135deg, #2d7c2d 0%, #3a9d3a 50%, #2d7c2d 100%);
+            border-radius: 50% 50% 30% 20%;
+            bottom: 60px;
             left: 50%;
-            transform: translateX(-50%) rotate(-35deg);
+            transform: translateX(-50%) rotate(-40deg);
+            box-shadow: 
+                inset -1px -1px 3px rgba(0, 0, 0, 0.2),
+                0 2px 4px rgba(0, 0, 0, 0.15);
         }
 
         .sunflower-leaf:nth-child(2) {
-            transform: translateX(-50%) rotate(35deg);
+            transform: translateX(-50%) rotate(40deg);
             left: 50%;
         }
 
+        .sunflower-leaf:nth-child(3) {
+            width: 24px;
+            height: 45px;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-55deg);
+            background: linear-gradient(135deg, #245c24 0%, #2d7c2d 50%, #1e5c1e 100%);
+            opacity: 0.9;
+        }
+
+        .sunflower-leaf:nth-child(4) {
+            width: 24px;
+            height: 45px;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) rotate(55deg);
+            background: linear-gradient(135deg, #245c24 0%, #2d7c2d 50%, #1e5c1e 100%);
+            opacity: 0.9;
+        }
+
+        /* Cabeza del girasol mejorada con pétalos */
         .sunflower-head {
             position: absolute;
-            width: 90px;
-            height: 90px;
-            bottom: 120px;
+            width: 110px;
+            height: 110px;
+            bottom: 140px;
             left: 50%;
-            transform: translateX(-45px);
+            transform: translateX(-55px);
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #fff9e6, #ffd700 20%, #ffed4e 40%, #ffa500 70%, #ff8c00 100%);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3), inset -2px -2px 8px rgba(0, 0, 0, 0.2);
-            animation: sunflowerSway 2.5s ease-in-out infinite;
+            background: 
+                radial-gradient(circle at 30% 30%, #fff9e6, #ffed4e 20%, #ffd700 40%, #ffa500 70%, #ff8c00 90%, #d97706 100%);
+            box-shadow: 
+                0 12px 24px rgba(0, 0, 0, 0.3),
+                inset -4px -4px 12px rgba(0, 0, 0, 0.25),
+                inset 3px 3px 10px rgba(255, 255, 255, 0.4),
+                0 0 30px rgba(255, 165, 0, 0.3);
+            animation: sunflowerSway 2.8s ease-in-out infinite;
         }
 
+        /* Pétalos del girasol */
         .sunflower-head::before {
             content: '';
             position: absolute;
-            width: 40px;
-            height: 40px;
-            background: radial-gradient(circle, #8b6914 0%, #5a4a0a 100%);
+            width: 110px;
+            height: 110px;
             border-radius: 50%;
-            top: 25px;
-            left: 25px;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+            bottom: 0;
+            left: 0;
+            background: 
+                radial-gradient(ellipse 20px 60px at 50% 0%, rgba(255, 200, 0, 0.6), transparent 70%),
+                radial-gradient(ellipse 20px 60px at 100% 50%, rgba(255, 200, 0, 0.5), transparent 70%),
+                radial-gradient(ellipse 20px 60px at 50% 100%, rgba(255, 200, 0, 0.5), transparent 70%),
+                radial-gradient(ellipse 20px 60px at 0% 50%, rgba(255, 200, 0, 0.6), transparent 70%);
+            background-position: center;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            filter: blur(0.5px);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Centro del girasol */
+        .sunflower-head::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 35% 35%, #a0860a 0%, #7a6408 30%, #4a4205 70%, #2a2202 100%);
+            border-radius: 50%;
+            top: 30px;
+            left: 30px;
+            box-shadow: 
+                inset -2px -2px 6px rgba(0, 0, 0, 0.5),
+                0 2px 6px rgba(0, 0, 0, 0.4),
+                inset 1px 1px 3px rgba(255, 255, 255, 0.1);
         }
 
         @keyframes sunflowerSway {
             0%, 100% {
-                transform: translateX(-45px) rotate(0deg) translateY(0px);
+                transform: translateX(-55px) rotate(0deg) translateY(0px);
             }
             25% {
-                transform: translateX(-45px) rotate(1deg) translateY(-2px);
+                transform: translateX(-55px) rotate(1.2deg) translateY(-3px);
             }
             50% {
-                transform: translateX(-45px) rotate(0deg) translateY(0px);
+                transform: translateX(-55px) rotate(0deg) translateY(0px);
             }
             75% {
-                transform: translateX(-45px) rotate(-1deg) translateY(-2px);
+                transform: translateX(-55px) rotate(-1.2deg) translateY(-3px);
             }
         }
 
+        /* Posiciones de girasoles */
         .sunflower:nth-child(1) {
-            left: 5%;
-            bottom: 10%;
+            left: 3%;
+            bottom: 8%;
             animation-delay: 0s;
         }
 
         .sunflower:nth-child(2) {
-            left: 15%;
-            bottom: 8%;
-            transform: scale(0.85);
+            left: 12%;
+            bottom: 6%;
+            transform: scale(0.8);
             animation-delay: 0.2s;
         }
 
         .sunflower:nth-child(3) {
-            left: 25%;
-            bottom: 12%;
+            left: 21%;
+            bottom: 10%;
             animation-delay: 0.4s;
         }
 
         .sunflower:nth-child(4) {
-            left: 35%;
-            bottom: 9%;
-            transform: scale(0.9);
+            left: 30%;
+            bottom: 7%;
+            transform: scale(0.85);
             animation-delay: 0.6s;
         }
 
         .sunflower:nth-child(5) {
-            left: 50%;
-            bottom: 11%;
+            left: 47%;
+            bottom: 9%;
+            transform: scale(0.95);
             animation-delay: 0.8s;
         }
 
         .sunflower:nth-child(6) {
-            left: 65%;
-            bottom: 9%;
-            transform: scale(0.88);
+            left: 60%;
+            bottom: 6%;
+            transform: scale(0.82);
             animation-delay: 1s;
         }
 
         .sunflower:nth-child(7) {
-            left: 75%;
-            bottom: 12%;
+            left: 70%;
+            bottom: 11%;
             animation-delay: 0.3s;
         }
 
         .sunflower:nth-child(8) {
-            left: 85%;
-            bottom: 10%;
-            transform: scale(0.92);
+            left: 80%;
+            bottom: 7%;
+            transform: scale(0.88);
             animation-delay: 0.5s;
         }
 
         .sunflower:nth-child(9) {
-            left: 95%;
-            bottom: 8%;
+            right: 2%;
+            bottom: 9%;
+            transform: scale(0.9);
             animation-delay: 0.7s;
         }
 
@@ -320,15 +449,15 @@
             text-align: center;
             z-index: 10;
             width: 90%;
-            max-width: 600px;
-            animation: fadeInScale 2s ease-out forwards;
+            max-width: 650px;
+            animation: fadeInScale 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
             opacity: 0;
         }
 
         @keyframes fadeInScale {
             0% {
                 opacity: 0;
-                transform: translate(-50%, -50%) scale(0.8);
+                transform: translate(-50%, -50%) scale(0.7);
             }
             100% {
                 opacity: 1;
@@ -337,101 +466,127 @@
         }
 
         h1 {
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            color: #0984e3;
+            font-size: clamp(2.8rem, 9vw, 4.2rem);
+            color: #0066cc;
             font-weight: 300;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
             text-shadow: 
-                0 4px 8px rgba(0, 0, 0, 0.15),
-                0 0 20px rgba(9, 132, 227, 0.3);
-            animation: titleGlow 2.5s ease-in-out infinite;
+                0 2px 4px rgba(0, 0, 0, 0.1),
+                0 6px 16px rgba(9, 102, 204, 0.25),
+                0 0 30px rgba(9, 102, 204, 0.15);
+            animation: titlePulse 3s ease-in-out infinite;
             font-style: italic;
         }
 
-        @keyframes titleGlow {
+        @keyframes titlePulse {
             0%, 100% {
                 text-shadow: 
-                    0 4px 8px rgba(0, 0, 0, 0.15),
-                    0 0 20px rgba(9, 132, 227, 0.3);
+                    0 2px 4px rgba(0, 0, 0, 0.1),
+                    0 6px 16px rgba(9, 102, 204, 0.25),
+                    0 0 30px rgba(9, 102, 204, 0.15);
+                letter-spacing: 3px;
             }
             50% {
                 text-shadow: 
-                    0 4px 8px rgba(0, 0, 0, 0.15),
-                    0 0 30px rgba(9, 132, 227, 0.6);
+                    0 2px 4px rgba(0, 0, 0, 0.1),
+                    0 8px 20px rgba(9, 102, 204, 0.35),
+                    0 0 40px rgba(9, 102, 204, 0.25);
+                letter-spacing: 3.5px;
             }
         }
 
         .subtitle {
-            font-size: clamp(1rem, 3vw, 1.5rem);
-            color: #2d3436;
+            font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+            color: #1a1a1a;
             font-weight: 300;
-            margin-bottom: 40px;
-            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
-            animation: fadeIn 2.5s ease-out 0.3s forwards;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 6px rgba(255, 255, 255, 0.7);
+            animation: fadeIn 2.2s ease-out 0.3s forwards;
             opacity: 0;
+            line-height: 1.6;
         }
 
         @keyframes fadeIn {
             0% {
                 opacity: 0;
+                transform: translateY(10px);
             }
             100% {
                 opacity: 1;
+                transform: translateY(0);
             }
         }
 
         .button-container {
             display: flex;
-            gap: 15px;
+            gap: 18px;
             justify-content: center;
             flex-wrap: wrap;
-            animation: fadeIn 2.5s ease-out 0.6s forwards;
+            animation: fadeIn 2.2s ease-out 0.6s forwards;
             opacity: 0;
         }
 
         .btn {
-            padding: 15px 40px;
-            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            padding: 16px 42px;
+            font-size: clamp(0.95rem, 2.2vw, 1.15rem);
             border: none;
             border-radius: 50px;
             cursor: pointer;
             font-weight: 600;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            font-family: 'Georgia', serif;
+            letter-spacing: 1.2px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
             text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.2),
+                0 0 0 0 rgba(9, 102, 204, 0.4);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 10px 28px rgba(0, 0, 0, 0.25),
+                0 0 0 0 rgba(9, 102, 204, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+            background: linear-gradient(135deg, #0066cc 0%, #0088ff 50%, #00aaff 100%);
             color: white;
+            box-shadow: 
+                0 4px 15px rgba(0, 102, 204, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(9, 132, 227, 0.4);
-        }
-
-        .btn-primary:active {
-            transform: translateY(-1px);
+            background: linear-gradient(135deg, #0055bb 0%, #0077ee 50%, #0099ff 100%);
+            box-shadow: 
+                0 12px 32px rgba(0, 102, 204, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.8);
-            color: #0984e3;
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.85);
+            color: #0066cc;
+            border: 2px solid #0066cc;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 1);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .btn-secondary:active {
-            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #0055bb;
+            color: #0055bb;
+            box-shadow: 
+                0 10px 28px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+            transform: translateY(-4px);
         }
 
         /* Partículas flotantes */
@@ -451,12 +606,12 @@
         }
 
         .petal {
-            width: 15px;
-            height: 15px;
-            background: linear-gradient(135deg, rgba(255, 192, 203, 0.8), rgba(255, 182, 193, 0.6));
-            border-radius: 50%;
-            box-shadow: 0 0 8px rgba(255, 192, 203, 0.5);
-            animation: floatDown 4s linear forwards;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.85), rgba(255, 160, 180, 0.7));
+            border-radius: 50% 0;
+            box-shadow: 0 0 12px rgba(255, 182, 193, 0.6);
+            animation: floatDown 5s ease-in forwards;
         }
 
         @keyframes floatDown {
@@ -466,36 +621,37 @@
             }
             100% {
                 opacity: 0;
-                transform: translateY(window.innerHeight) translateX(100px) rotate(360deg);
+                transform: translateY(window.innerHeight) translateX(120px) rotate(720deg);
             }
         }
 
         .sparkle {
-            width: 8px;
-            height: 8px;
-            background: radial-gradient(circle, #fff9e6, #ffd700);
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #ffeb99, #ffd700);
             border-radius: 50%;
-            box-shadow: 0 0 6px rgba(255, 215, 0, 0.8);
-            animation: sparkleFloat 3s ease-in-out forwards;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.9);
+            animation: sparkleFloat 3.5s ease-in-out forwards;
         }
 
         @keyframes sparkleFloat {
             0% {
                 opacity: 1;
-                transform: translateY(0px) scale(1);
+                transform: translateY(0px) scale(1) rotate(0deg);
             }
             100% {
                 opacity: 0;
-                transform: translateY(-100px) scale(0);
+                transform: translateY(-120px) scale(0);
             }
         }
 
         /* Corazones interactivos */
         .heart {
             position: absolute;
-            font-size: 24px;
+            font-size: 28px;
             pointer-events: none;
-            animation: heartFloat 2.5s ease-out forwards;
+            animation: heartFloat 3s ease-out forwards;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
         }
 
         @keyframes heartFloat {
@@ -505,111 +661,85 @@
             }
             100% {
                 opacity: 0;
-                transform: translateY(-200px) translateX(50px) scale(0.5);
+                transform: translateY(-240px) translateX(60px) scale(0.4);
             }
         }
 
         .heart.burst {
-            animation: heartFloat 3s ease-out forwards;
-        }
-
-        /* Control de música */
-        .music-control {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            z-index: 15;
-            background: rgba(255, 255, 255, 0.9);
-            border: 2px solid #0984e3;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            font-size: 24px;
-        }
-
-        .music-control:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .music-control.playing {
-            background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
-            color: white;
+            animation: heartFloat 3.5s ease-out forwards;
+            font-size: 36px;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .btn {
-                padding: 12px 30px;
+                padding: 13px 30px;
                 font-size: 0.95rem;
             }
 
             h1 {
-                letter-spacing: 1px;
+                letter-spacing: 2px;
             }
 
             .sunflower {
-                transform: scale(0.75) !important;
+                transform: scale(0.72) !important;
             }
 
-            .sunflower:nth-child(n) {
-                bottom: 15% !important;
-            }
-
-            .music-control {
-                width: 45px;
-                height: 45px;
-                font-size: 20px;
+            .content-container {
+                width: 95%;
             }
         }
 
         @media (max-width: 480px) {
             .content-container {
                 width: 95%;
+                top: 48%;
             }
 
             h1 {
-                font-size: 1.8rem;
-                letter-spacing: 0.5px;
+                font-size: 2rem;
+                letter-spacing: 1.5px;
+                margin-bottom: 10px;
             }
 
             .subtitle {
-                font-size: 0.95rem;
+                font-size: 1rem;
                 margin-bottom: 25px;
             }
 
             .button-container {
                 gap: 10px;
+                flex-direction: column;
+                align-items: stretch;
             }
 
             .btn {
-                padding: 10px 20px;
-                font-size: 0.85rem;
+                padding: 12px 24px;
+                font-size: 0.9rem;
+                width: 100%;
             }
 
             .sunflower {
-                transform: scale(0.6) !important;
+                transform: scale(0.55) !important;
             }
 
-            .music-control {
-                width: 40px;
-                height: 40px;
-                bottom: 15px;
-                right: 15px;
-                font-size: 18px;
+            .sunflower:nth-child(n) {
+                bottom: 12% !important;
+            }
+
+            .cloud {
+                filter: blur(6px);
             }
         }
     </style>
 </head>
 <body>
     <!-- Cielo -->
-    <div class="sky"></div>
+    <div class="sky">
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+        <div class="cloud"></div>
+    </div>
 
     <!-- Montañas -->
     <div class="mountains">
@@ -621,28 +751,23 @@
     </div>
 
     <!-- Árboles -->
-    <div class="mountains" style="bottom: 50%; height: 20%; z-index: 3;">
-        <div class="tree">
+    <div class="mountains" style="bottom: 50%; height: 22%; z-index: 3;">
+        <div class="tree-group">
             <div class="tree-foliage"></div>
             <div class="tree-trunk"></div>
         </div>
-        <div class="tree" style="left: 80%; bottom: 30%;">
+        <div class="tree-group">
             <div class="tree-foliage"></div>
             <div class="tree-trunk"></div>
         </div>
     </div>
 
-    <!-- Girasoles -->
+    <!-- Girasoles mejorados -->
     <div class="sunflower-field">
         <div class="sunflower">
             <div class="sunflower-stem">
                 <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
-            </div>
-            <div class="sunflower-head"></div>
-        </div>
-        <div class="sunflower">
-            <div class="sunflower-stem">
                 <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
             </div>
@@ -652,11 +777,6 @@
             <div class="sunflower-stem">
                 <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
-            </div>
-            <div class="sunflower-head"></div>
-        </div>
-        <div class="sunflower">
-            <div class="sunflower-stem">
                 <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
             </div>
@@ -666,11 +786,6 @@
             <div class="sunflower-stem">
                 <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
-            </div>
-            <div class="sunflower-head"></div>
-        </div>
-        <div class="sunflower">
-            <div class="sunflower-stem">
                 <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
             </div>
@@ -680,11 +795,6 @@
             <div class="sunflower-stem">
                 <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
-            </div>
-            <div class="sunflower-head"></div>
-        </div>
-        <div class="sunflower">
-            <div class="sunflower-stem">
                 <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
             </div>
@@ -692,6 +802,44 @@
         </div>
         <div class="sunflower">
             <div class="sunflower-stem">
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+            </div>
+            <div class="sunflower-head"></div>
+        </div>
+        <div class="sunflower">
+            <div class="sunflower-stem">
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+            </div>
+            <div class="sunflower-head"></div>
+        </div>
+        <div class="sunflower">
+            <div class="sunflower-stem">
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+            </div>
+            <div class="sunflower-head"></div>
+        </div>
+        <div class="sunflower">
+            <div class="sunflower-stem">
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
+            </div>
+            <div class="sunflower-head"></div>
+        </div>
+        <div class="sunflower">
+            <div class="sunflower-stem">
+                <div class="sunflower-leaf"></div>
+                <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
                 <div class="sunflower-leaf"></div>
             </div>
@@ -708,33 +856,21 @@
         <p class="subtitle">Eres mi lugar favorito en este mundo.</p>
         <div class="button-container">
             <button class="btn btn-primary" id="heartBtn">Para ti ❤️</button>
-            <button class="btn btn-secondary" id="musicBtn">🎵 Música</button>
+            <button class="btn btn-secondary" id="surpriseBtn">Sorpresa ✨</button>
         </div>
     </div>
 
-    <!-- Controles de música -->
-    <div class="music-control" id="musicToggle" title="Activar música">🔊</div>
-
-    <!-- Audio de fondo -->
-    <audio id="backgroundMusic" style="display: none;">
-        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
-    </audio>
-
     <script>
-        // Variables globales
         const particlesContainer = document.getElementById('particlesContainer');
         const heartBtn = document.getElementById('heartBtn');
-        const musicBtn = document.getElementById('musicBtn');
-        const musicToggle = document.getElementById('musicToggle');
-        const backgroundMusic = document.getElementById('backgroundMusic');
-        let isMusicPlaying = false;
+        const surpriseBtn = document.getElementById('surpriseBtn');
 
         // Crear partículas flotantes continuas
         function createContinuousParticles() {
             const particleTypes = ['petal', 'sparkle'];
             
             setInterval(() => {
-                if (Math.random() > 0.7) {
+                if (Math.random() > 0.75) {
                     const type = particleTypes[Math.floor(Math.random() * particleTypes.length)];
                     const particle = document.createElement('div');
                     particle.className = `particle ${type}`;
@@ -744,39 +880,41 @@
                     particle.style.top = '-50px';
                     
                     if (type === 'petal') {
-                        const delay = Math.random() * 2;
-                        const duration = 4 + Math.random() * 2;
-                        particle.style.animation = `floatDown ${duration}s linear ${delay}s forwards`;
+                        const delay = Math.random() * 2.5;
+                        const duration = 5 + Math.random() * 2;
+                        particle.style.animation = `floatDown ${duration}s ease-in ${delay}s forwards`;
                     } else {
                         const delay = Math.random() * 1.5;
-                        const duration = 3 + Math.random() * 1;
+                        const duration = 3.5 + Math.random() * 1;
                         particle.style.animation = `sparkleFloat ${duration}s ease-in-out ${delay}s forwards`;
                     }
                     
                     particlesContainer.appendChild(particle);
                     
-                    setTimeout(() => particle.remove(), 6000);
+                    setTimeout(() => particle.remove(), 8000);
                 }
-            }, 500);
+            }, 600);
         }
 
-        // Crear corazones interactivos al hacer clic
+        // Crear corazones interactivos
         function createHeart(x, y, isBurst = false) {
             const heart = document.createElement('div');
             heart.className = `heart ${isBurst ? 'burst' : ''}`;
             heart.textContent = '💙';
             heart.style.left = x + 'px';
             heart.style.top = y + 'px';
-            heart.style.fontSize = isBurst ? '32px' : '24px';
+            heart.style.fontSize = isBurst ? '36px' : '28px';
             
             particlesContainer.appendChild(heart);
             
-            setTimeout(() => heart.remove(), isBurst ? 3000 : 2500);
+            setTimeout(() => heart.remove(), isBurst ? 3500 : 3000);
         }
 
         // Evento de clic en la pantalla
         document.addEventListener('click', (e) => {
-            createHeart(e.clientX, e.clientY, false);
+            if (e.target !== heartBtn && e.target !== surpriseBtn) {
+                createHeart(e.clientX, e.clientY, false);
+            }
         });
 
         // Evento de toque en móvil
@@ -790,133 +928,88 @@
             e.stopPropagation();
             
             // Crear múltiples corazones en explosión
-            for (let i = 0; i < 12; i++) {
-                const angle = (i / 12) * Math.PI * 2;
-                const distance = 100;
+            for (let i = 0; i < 16; i++) {
+                const angle = (i / 16) * Math.PI * 2;
+                const distance = 120;
                 const x = heartBtn.offsetLeft + heartBtn.offsetWidth / 2 + Math.cos(angle) * distance;
                 const y = heartBtn.offsetTop + heartBtn.offsetHeight / 2 + Math.sin(angle) * distance;
                 
                 setTimeout(() => {
                     createHeart(x, y, true);
-                }, i * 50);
+                }, i * 40);
             }
             
             // Crear partículas adicionales
-            for (let i = 0; i < 8; i++) {
+            for (let i = 0; i < 12; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'particle sparkle';
                 
-                const angle = (i / 8) * Math.PI * 2;
-                const distance = 80;
+                const angle = (i / 12) * Math.PI * 2;
+                const distance = 100;
                 particle.style.left = (heartBtn.offsetLeft + heartBtn.offsetWidth / 2 + Math.cos(angle) * distance) + 'px';
                 particle.style.top = (heartBtn.offsetTop + heartBtn.offsetHeight / 2 + Math.sin(angle) * distance) + 'px';
                 
                 particlesContainer.appendChild(particle);
                 
-                setTimeout(() => particle.remove(), 3000);
+                setTimeout(() => particle.remove(), 3500);
             }
 
             // Animación del botón
-            heartBtn.style.transform = 'scale(0.95)';
+            heartBtn.style.transform = 'scale(0.92)';
             setTimeout(() => {
                 heartBtn.style.transform = '';
-            }, 200);
-
-            // Intenta reproducir música si está disponible
-            if (isMusicPlaying) {
-                backgroundMusic.play().catch(err => console.log('Audio no disponible'));
-            }
+            }, 150);
         });
 
-        // Control de música
-        musicToggle.addEventListener('click', (e) => {
+        // Botón "Sorpresa"
+        surpriseBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            toggleMusic();
-        });
-
-        musicBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleMusic();
-        });
-
-        function toggleMusic() {
-            isMusicPlaying = !isMusicPlaying;
             
-            if (isMusicPlaying) {
-                musicToggle.classList.add('playing');
-                musicToggle.textContent = '🎵';
-                musicBtn.textContent = '🎵 Música (Activa)';
-                backgroundMusic.play().catch(err => {
-                    console.log('Audio no disponible en este navegador');
-                    isMusicPlaying = false;
-                    musicToggle.classList.remove('playing');
-                    musicToggle.textContent = '🔊';
-                    musicBtn.textContent = '🎵 Música';
-                });
-            } else {
-                backgroundMusic.pause();
-                backgroundMusic.currentTime = 0;
-                musicToggle.classList.remove('playing');
-                musicToggle.textContent = '🔊';
-                musicBtn.textContent = '🎵 Música';
+            // Crear muchas partículas en toda la pantalla
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createHeart(x, y, true);
+                }, i * 30);
             }
-        }
+
+            // Crear ráfaga de destellos
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle sparkle';
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.top = Math.random() * window.innerHeight + 'px';
+                particlesContainer.appendChild(particle);
+                setTimeout(() => particle.remove(), 3500);
+            }
+
+            // Animación del botón
+            surpriseBtn.style.transform = 'scale(0.92) rotate(-5deg)';
+            setTimeout(() => {
+                surpriseBtn.style.transform = '';
+            }, 150);
+        });
 
         // Inicializar
         createContinuousParticles();
 
         // Crear partículas iniciales
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i < 8; i++) {
             setTimeout(() => {
                 const particle = document.createElement('div');
                 particle.className = 'particle sparkle';
                 particle.style.left = Math.random() * window.innerWidth + 'px';
                 particle.style.top = Math.random() * window.innerHeight + 'px';
                 particlesContainer.appendChild(particle);
-                setTimeout(() => particle.remove(), 3000);
-            }, i * 200);
+                setTimeout(() => particle.remove(), 3500);
+            }, i * 250);
         }
-
-        // Crear un archivo de audio de fondo (sonido suave ambient)
-        // Usando Web Audio API para crear un sonido suave
-        function createAmbientSound() {
-            try {
-                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                
-                // Crear un oscilador suave y romántico
-                const oscillator = audioContext.createOscillator();
-                const gain = audioContext.createGain();
-                
-                oscillator.connect(gain);
-                gain.connect(audioContext.destination);
-                
-                // Notas románticas (La mayor)
-                oscillator.frequency.setValueAtTime(220, audioContext.currentTime); // La
-                gain.gain.setValueAtTime(0.02, audioContext.currentTime);
-                
-                oscillator.start();
-                
-                // Detener después de 30 segundos
-                setTimeout(() => {
-                    oscillator.stop();
-                }, 30000);
-            } catch (e) {
-                console.log('Web Audio API no disponible');
-            }
-        }
-
-        // Crear más corazones al pasar el mouse por los girasoles
-        document.querySelectorAll('.sunflower').forEach(sunflower => {
-            sunflower.addEventListener('mouseenter', () => {
-                const rect = sunflower.getBoundingClientRect();
-                createHeart(rect.left + rect.width / 2, rect.top + rect.height / 2, false);
-            });
-        });
 
         // Log de bienvenida
         console.log('💙 Bienvenido a "Te amo mi vida" 💙');
         console.log('Haz clic en cualquier parte de la pantalla para crear corazones');
-        console.log('Presiona el botón "Para ti ❤️" para una sorpresa especial');
+        console.log('Presiona los botones para sorpresas especiales');
     </script>
 </body>
 </html>
